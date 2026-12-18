@@ -1,27 +1,4 @@
-# OS / editor cruft
-Thumbs.db
-.DS_Store
-desktop.ini
-$RECYCLE.BIN/
-*.lnk
+﻿Skills-Hub.zip
+Skills-Hub/
+.git/
 
-# Python caches
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-*.egg-info/
-
-# Node / web caches
-node_modules/
-npm-debug.log*
-yarn-error.log*
-.cache/
-dist/build/
-
-# Local secrets / env
-.env
-.env.local
-*.key
-*.pem
-credentials.json
