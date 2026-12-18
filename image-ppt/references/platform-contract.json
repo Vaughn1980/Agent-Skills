@@ -1,0 +1,33 @@
+{
+  "skillId": "image-ppt",
+  "displayName": "image-ppt",
+  "recognitionProvider": "current-codex-agent",
+  "externalRecognitionApiRequired": false,
+  "credentialRequired": false,
+  "automaticDependencySync": false,
+  "outputBasenamePattern": "image_ppt_N",
+  "geometryCacheSchema": 3,
+  "textManifestSchema": "1.0",
+  "drawingOrder": "literal-source-paint-order-back-to-front",
+  "preexistingObjects": "preserve",
+  "compoundPaths": "preserve; unsupported live cases stop explicitly",
+  "liveMode": "real-native-object-creation-with-incremental-jsonl-input",
+  "backends": {
+    "windowsDefault": "user-selected-powerpoint-or-wps",
+    "fileOnly": "editable-ooxml-saved-pptx",
+    "illustratorWindows": "windows-com",
+    "illustratorMacos": "applescript-jsx-unverified"
+  },
+  "license": "MIT",
+  "upstreamAuthor": "yrui-cmd",
+  "hostSelection": {
+    "required": true,
+    "choices": {
+      "1": "powerpoint",
+      "2": "wps"
+    },
+    "autoFallback": false,
+    "reuseWithinTask": true
+  },
+  "liveSaveMode": "manual"
+}

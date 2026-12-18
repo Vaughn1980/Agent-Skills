@@ -1,0 +1,4 @@
+interface:
+  display_name: "image-ppt"
+  short_description: "用 PowerPoint、WPS PPT 或 Adobe Illustrator 重绘可编辑矢量图"
+  default_prompt: "Use $image-ppt to reconstruct my image as editable native objects in the drawing application I select."
