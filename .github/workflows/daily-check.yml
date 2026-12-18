@@ -1,0 +1,59 @@
+name: Daily update check
+
+on:
+  schedule:
+    - cron: '0 2 * * *'   # UTC 02:00 = 北京时间 10:00
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for new commits today
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: commits } = await github.rest.repos.listCommits({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 30,
+            });
+            // 统计过去 24 小时内的提交
+            const cutoff = new Date(Date.now() - 24 * 3600 * 1000);
+            const recent = commits.filter(c => new Date(c.commit.committer.date) > cutoff);
+            // 查找今天已发出的检查通知 issue，避免重复
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 20,
+            });
+            const today = new Date().toISOString().slice(0, 10);
+            const marker = `[daily-check] ${today}`;
+            const existing = issues.find(i => i.title.startsWith(marker));
+            if (recent.length === 0) {
+              core.notice(`No commits in the last 24h (checked ${today}).`);
+              return;
+            }
+            const body = recent.map(c =>
+              `- ${c.sha.slice(0, 7)} — ${c.commit.message.split('\n')[0]} (${c.commit.committer.date})`
+            ).join('\n');
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: `过去 24 小时仓库有以下更新：\n\n${body}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: `${marker} Skills-Hub 每日更新报告`,
+                body: `过去 24 小时仓库有以下更新：\n\n${body}`,
+              });
+            }
